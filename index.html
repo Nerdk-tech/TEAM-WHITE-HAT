@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>K-TECH White Hat Training</title>
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Share Tech Mono', monospace;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    /* Matrix Background */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #0f172a, #0a0f1d);
+    }
+
+    .container {
+      background: rgba(0, 0, 40, 0.75);
+      padding: 40px;
+      border-radius: 15px;
+      width: 420px;
+      box-shadow: 0px 0px 25px rgba(0, 183, 255, 0.7);
+      text-align: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h1, h2 {
+      font-family: 'Orbitron', sans-serif;
+      color: #38bdf8;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 90%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+      text-align: center;
+    }
+
+    button, a.btn {
+      display: block;
+      width: 95%;
+      margin: 12px auto;
+      padding: 15px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover, a.btn:hover {
+      background: linear-gradient(135deg, #0ea5e9, #1e3a8a);
+    }
+
+    p, ul {
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    ul {
+      text-align: left;
+      margin-left: 20px;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #94a3b8;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Matrix Background -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Sign Up Page -->
+  <div class="container" id="signup-page">
+    <h1>Sign Up</h1>
+    <input type="text" placeholder="Full Name" id="name">
+    <input type="text" placeholder="Nickname" id="nickname">
+    <input type="email" placeholder="Email" id="email">
+    <input type="tel" placeholder="Phone Number" id="phone">
+    <button onclick="showWhiteHatPage()">Sign Up</button>
+    <p>Already registered? <a href="#" onclick="showLogin()" style="color:#38bdf8;">Login</a></p>
+  </div>
+
+  <!-- Login Page -->
+  <div class="container" id="login-page" style="display:none;">
+    <h1>Login</h1>
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="showWhiteHatPage()">Login</button>
+    <p>Don’t have an account? <a href="#" onclick="showSignup()" style="color:#38bdf8;">Sign Up</a></p>
+  </div>
+
+  <!-- White Hat Page -->
+  <div class="container" id="whitehat-page" style="display:none;">
+    <h2>Welcome to K-TECH White Hat Training</h2>
+    <a href="https://wa.me/2348054671458?text=I%20AM%20NOW%20A%20WHITE%20HAT" class="btn">I AM NOW A WHITE HAT</a>
+    <a href="https://wa.me/2348054671458?text=I%20went%20through%20the%20one%20day%20class" class="btn">I WENT THROUGH THE ONE DAY CLASS</a>
+    
+    <p style="margin-top:15px;">Already Verified? Enter Password:</p>
+    <input type="password" id="verify-pass" placeholder="Enter Verification Code">
+    <button onclick="verifyAccess()">Unlock Tools</button>
+  </div>
+
+  <!-- Verified Tools Page -->
+  <div class="container" id="verified-page" style="display:none;">
+    <h2>🎉 Verified White Hat Member</h2>
+    <p>Welcome, you are now officially part of the White Hat Legacy 🚀</p>
+    <h3>Tools You’ll Get:</h3>
+    <ul>
+      <li>✅ Ethical Hacking Resources</li>
+      <li>✅ Penetration Testing Tools</li>
+      <li>✅ Bug Hunting Guides</li>
+      <li>✅ Cybersecurity Frameworks</li>
+      <li>✅ Exclusive K-TECH Mentorship</li>
+    </ul>
+    <a href="https://chat.whatsapp.com/K0QNY9byNmfEJ6cfpgA2pu?mode=ac_t" class="btn">🔥 Join the Premium Group</a>
+  </div>
+
+  <footer>
+    ©CODE WITH KTECH INC
+  </footer>
+
+  <script>
+    // Page switching
+    function showLogin() {
+      document.getElementById("signup-page").style.display = "none";
+      document.getElementById("login-page").style.display = "block";
+      document.getElementById("whitehat-page").style.display = "none";
+      document.getElementById("verified-page").style.display = "none";
+    }
+
+    function showSignup() {
+      document.getElementById("signup-page").style.display = "block";
+      document.getElementById("login-page").style.display = "none";
+      document.getElementById("whitehat-page").style.display = "none";
+      document.getElementById("verified-page").style.display = "none";
+    }
+
+    function showWhiteHatPage() {
+      document.getElementById("signup-page").style.display = "none";
+      document.getElementById("login-page").style.display = "none";
+      document.getElementById("whitehat-page").style.display = "block";
+      document.getElementById("verified-page").style.display = "none";
+    }
+
+    function verifyAccess() {
+      let pass = document.getElementById("verify-pass").value;
+      let correctPassword = "KTECH2025"; // Change this to your secret code
+      if (pass === correctPassword) {
+        document.getElementById("signup-page").style.display = "none";
+        document.getElementById("login-page").style.display = "none";
+        document.getElementById("whitehat-page").style.display = "none";
+        document.getElementById("verified-page").style.display = "block";
+      } else {
+        alert("❌ Wrong password! Contact admin to verify.");
+      }
+    }
+
+    // Matrix Background Effect
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    let letters = "01";
+    letters = letters.split("");
+
+    let fontSize = 14;
+    let columns = canvas.width / fontSize;
+
+    let drops = [];
+    for (let x = 0; x < columns; x++) drops[x] = 1;
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 20, 0.1)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = fontSize + "px Share Tech Mono";
+
+      for (let i = 0; i < drops.length; i++) {
+        let text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+          drops[i] = 0;
+
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 35);
+  </script>
+
+</body>
+</html>
